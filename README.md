@@ -1,63 +1,135 @@
-# HelpDesk Pro — IT Support Ticket Management System
 
-A full-stack IT support ticket management project built with Node.js, Express, MySQL, JWT authentication and HTML/CSS/JavaScript.
+# HelpDesk Pro – IT Support Ticket Management System
+
+A full-stack IT Support Ticket Management System that helps organizations manage technical support requests, assign technicians, track ticket progress, and maintain communication through comments and activity history.
+
+## Project Overview
+
+HelpDesk Pro provides three different user roles:
+
+- **Admin:** Manage users, view tickets, assign technicians, monitor ticket statistics, and manage support requests.
+- **Employee:** Create support tickets and track their progress.
+- **Technician:** View assigned tickets, update ticket statuses, and communicate through comments.
 
 ## Features
-- Employee registration and login
-- JWT authentication and role-based access (Admin, Technician, Employee)
-- Employee ticket creation and personal ticket list
-- Admin ticket overview, search, status/priority filters, statistics, technician assignment and deletion
-- Technician assigned-ticket view and status updates
-- Ticket comments and activity history
-- Ticket ownership/access checks on details and comments
-- Password hashing with bcrypt
 
-## Requirements
-- Node.js 18+
-- MySQL 8+
-- VS Code (recommended)
-- Live Server extension (recommended)
+- User authentication with JWT
+- Password hashing
+- Role-based access control
+- Create and manage support tickets
+- Assign technicians to tickets
+- Ticket priority management
+- Ticket status tracking
+- Search, filtering, sorting, and pagination
+- Comments and activity history
+- User role management
+- Separate dashboards for Admin, Employee, and Technician
+- Responsive modern user interface
 
-## Setup
-1. Extract the ZIP.
-2. Open the extracted `HelpDeskPro` folder in VS Code.
-3. Create the database by running `database/helpdesk_pro.sql` in MySQL Workbench.
-4. Copy `backend/.env.example` to `backend/.env`.
-5. Edit `backend/.env` with your MySQL password and a private JWT secret.
-6. In the project root terminal run:
-   ```bash
-   npm install
-   npm start
-   ```
-7. Open `frontend/index.html` with VS Code Live Server. Use `http://127.0.0.1:5500/index.html` (do not open the HTML file directly).
+## Technologies Used
 
-## Create Admin and Technician accounts
-1. Register accounts normally through the registration page. Public registration always creates an Employee account.
-2. In MySQL Workbench run (replace email values):
-   ```sql
-   USE helpdesk_pro;
-   UPDATE users SET role='Admin' WHERE email='admin@example.com';
-   UPDATE users SET role='Technician' WHERE email='tech@example.com';
-   ```
-3. Log out and log in again so the new role is included in the JWT.
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
 
-## API overview
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `GET /api/tickets` (role-scoped: own / assigned / all)
-- `POST /api/tickets` (Employee)
-- `GET /api/tickets/:id`
-- `PUT /api/tickets/:id/status` (Admin / assigned Technician)
-- `PUT /api/tickets/:id/assign` (Admin)
-- `DELETE /api/tickets/:id` (Admin)
-- `GET /api/tickets/stats` (Admin)
-- `GET /api/tickets/technicians` (Admin)
-- `GET|POST /api/tickets/:id/comments`
-- `DELETE /api/tickets/:id/comments/:commentId`
-- `GET /api/activities/:id`
+**Backend**
+- Node.js
+- Express.js
+- REST API
 
-## Notes
-- Do not upload your real `.env` file or share database credentials.
-- For a production deployment, configure a specific CORS origin, HTTPS, stronger validation, rate limiting, audit logging, and secure secret management.
-- The included SQL script creates tables. It does not insert demo users; register users and assign roles using the SQL above.
+**Database**
+- MySQL
+
+**Authentication**
+- JSON Web Tokens (JWT)
+- bcryptjs
+
+**Development Tools**
+- Visual Studio Code
+- MySQL Workbench
+- Git and GitHub
+
+## Project Structure
+
+```text
+HelpDeskPro/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── .env.example
+│
+├── frontend/
+│   ├── index.html
+│   ├── admin.html
+│   ├── employee.html
+│   ├── technician.html
+│   ├── ticket-details.html
+│   ├── style.css
+│   └── JavaScript files
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/akshaymsd/HelpDeskPro.git
+```
+
+2. Open the project folder:
+
+```bash
+cd HelpDeskPro
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a MySQL database named:
+
+```sql
+CREATE DATABASE helpdesk_pro;
+```
+
+5. Configure your backend environment variables using `backend/.env.example`. Add your own database credentials and JWT secret in `backend/.env`.
+
+6. Start the backend:
+
+```bash
+npm start
+```
+
+7. Open the frontend using VS Code Live Server.
+
+## Ticket Workflow
+
+1. Employee creates a support ticket.
+2. Admin reviews the ticket.
+3. Admin assigns a technician.
+4. Technician works on the issue and updates its status.
+5. Employee tracks progress and views comments.
+6. Activity history records important ticket actions.
+
+## Project Purpose
+
+This project was developed to gain practical experience in full-stack web development, REST API integration, database management, authentication, and IT support workflow management.
+
+## Author
+
+**Akshay Santhosh**
+
+MCA Graduate | Software Development & IT Support
+
+GitHub: [akshaymsd](https://github.com/akshaymsd)
