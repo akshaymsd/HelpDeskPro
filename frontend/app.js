@@ -1,6 +1,5 @@
 
-const API = "https://helpdesk-pro-api-uifl.onrender.com";
-
+const API = "https://helpdesk-pro-api-uifl.onrender.com/api";
 const getToken = () => localStorage.getItem("hd_token");
 
 const getUser = () =>
