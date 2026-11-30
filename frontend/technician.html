@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Technician Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">HelpDesk<span>Pro</span></div>
+            <nav><a href="technician.html">Assigned Tickets</a><button onclick="logout()">Logout</button></nav>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Technician Dashboard</h1>
+                    <div class="userline" id="welcome"></div>
+                </div>
+            </header>
+            <section class="panel">
+                <h2>My assigned tickets</h2>
+                <div id="tickets" class="ticket-list"></div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+    <script src="technician.js"></script>
+</body>
+
+</html>

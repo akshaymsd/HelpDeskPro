@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                HelpDesk<span>Pro</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav>
+                <a href="admin.html" class="active">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </a>
+
+                <a href="#users">
+                    <span class="nav-icon">♙</span>
+                    Manage Users
+                </a>
+
+                <button onclick="logout()">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status"></div>
+                <span>System Workspace</span>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="page-eyebrow">WORKSPACE / OVERVIEW</div>
+                    <h1>Admin Dashboard</h1>
+                    <div class="userline" id="welcome"></div>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Manager</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <section class="dashboard-intro">
+                <div>
+                    <h2>Support Overview</h2>
+                    <p>Monitor tickets, manage assignments and track support activity.</p>
+                </div>
+                <div class="live-indicator">
+                    <span></span> Live Dashboard
+                </div>
+            </section>
+
+            <section id="stats" class="cards"></section>
+
+            <!-- USER MANAGEMENT -->
+            <section class="panel" id="users">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Manage Users</h2>
+                        <p>View users and manage Employee and Technician roles.</p>
+                    </div>
+
+                    <div class="ticket-label">USER MANAGEMENT</div>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Current Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="userRows">
+                            <tr>
+                                <td colspan="5">Loading users...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- TICKET MANAGEMENT -->
+            <section class="panel admin-ticket-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>All Support Tickets</h2>
+                        <p>Manage and monitor employee support requests.</p>
+                    </div>
+                    <div class="ticket-label">TICKET MANAGEMENT</div>
+                </div>
+
+                <div class="toolbar ticket-toolbar">
+
+    <input
+        type="search"
+        id="search"
+        placeholder="🔍 Search tickets..."
+        autocomplete="off"
+    >
+
+    <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <select id="priorityFilter">
+        <option value="">All Priority</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+    </select>
+
+    <select id="sortOrder">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+    </select>
+
+</div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Employee</th>
+                                <th>Issue Description</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Technician</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ticketRows">
+                            <tr>
+                                <td colspan="7">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- TICKET PAGINATION -->
+                <div id="ticketPagination" class="ticket-pagination"></div>
+
+            </section>
+
+            <footer class="admin-footer">
+                HelpDesk Pro <span>•</span> IT Support Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

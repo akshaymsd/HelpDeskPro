@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Employee Dashboard Design */
+
+        .employee-page {
+            background: #f5f7fb;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .employee-page .sidebar {
+            background: #ffffff;
+            border-right: 1px solid #e8edf5;
+        }
+
+        .employee-page .sidebar nav {
+            margin-top: 35px;
+        }
+
+        .employee-page .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-radius: 9px;
+            color: #475569;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .employee-page .sidebar nav a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .employee-page .sidebar nav button {
+            width: 100%;
+            text-align: left;
+            padding: 13px 16px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 9px;
+        }
+
+        .employee-page .sidebar nav button:hover {
+            background: #fff1f2;
+            color: #dc2626;
+        }
+
+        .employee-page .topbar {
+            margin-bottom: 30px;
+        }
+
+        .employee-page .page-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+
+        .employee-page .topbar h1 {
+            margin: 0;
+            color: #172554;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .employee-page .userline {
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .employee-page .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .employee-page .profile-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .employee-page .employee-profile strong {
+            display: block;
+            color: #1e293b;
+            font-size: 13px;
+        }
+
+        .employee-page .employee-profile small {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .employee-page .dashboard-intro {
+            background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+            border-radius: 16px;
+            padding: 27px 30px;
+            color: white;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .employee-page .dashboard-intro h2 {
+            color: white;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .employee-page .dashboard-intro p {
+            color: #dbeafe;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .employee-page .intro-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .employee-page .panel {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15,23,42,.025);
+        }
+
+        .employee-page .panel-heading {
+            margin-bottom: 22px;
+        }
+
+        .employee-page .panel-heading h2 {
+            color: #172554;
+            font-size: 18px;
+            margin: 0 0 7px;
+        }
+
+        .employee-page .panel-heading p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .employee-page .form-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 190px;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .employee-page .form-grid label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .employee-page .form-grid input,
+        .employee-page .form-grid select {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+            border: 1px solid #dbe3ef;
+            border-radius: 9px;
+            background: #fff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            box-sizing: border-box;
+            transition: .2s;
+        }
+
+        .employee-page .form-grid input:focus,
+        .employee-page .form-grid select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,.10);
+        }
+
+        .employee-page .form-grid button.primary {
+            grid-column: 1 / -1;
+            height: 46px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .employee-page .form-grid button.primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .employee-page .message {
+            margin: 15px 0 0;
+            font-size: 13px;
+        }
+
+        .employee-page .ticket-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .employee-page .ticket-list:empty::before {
+            content: "Your support tickets will appear here.";
+            display: block;
+            padding: 25px;
+            text-align: center;
+            color: #94a3b8;
+            background: #f8fafc;
+            border: 1px dashed #dbe3ef;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .employee-page .admin-footer {
+            text-align: center;
+            padding: 15px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .employee-page .admin-footer span {
+            color: #2563eb;
+            padding: 0 5px;
+        }
+
+        @media (max-width: 700px) {
+            .employee-page .dashboard-intro {
+                padding: 22px;
+            }
+
+            .employee-page .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .employee-page .form-grid button.primary {
+                grid-column: auto;
+            }
+
+            .employee-page .topbar {
+                align-items: flex-start;
+            }
+
+            .employee-page .employee-profile {
+                display: none;
+            }
+
+            .employee-page .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="employee-page">
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                HelpDesk<span>Pro</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav>
+
+                <a href="employee.html" class="active">
+                    <span class="nav-icon">▦</span>
+                    My Tickets
+                </a>
+
+                <button onclick="logout()">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status"></div>
+                <span>Employee Workspace</span>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <div class="page-eyebrow">WORKSPACE / EMPLOYEE</div>
+
+                    <h1>Employee Dashboard</h1>
+
+                    <div class="userline" id="welcome"></div>
+                </div>
+
+                <div class="employee-profile">
+                    <div class="profile-avatar">E</div>
+
+                    <div>
+                        <strong>Employee Portal</strong>
+                        <small>Support Workspace</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- WELCOME BANNER -->
+            <section class="dashboard-intro">
+
+                <div>
+                    <h2>How can we help you today?</h2>
+
+                    <p>
+                        Report technical problems and track your support requests
+                        from one place.
+                    </p>
+                </div>
+
+                <div class="intro-icon">
+                    ♧
+                </div>
+
+            </section>
+
+            <!-- CREATE TICKET -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>Create a Support Ticket</h2>
+
+                    <p>
+                        Describe your technical issue and our support team will assist you.
+                    </p>
+
+                </div>
+
+                <form id="createForm" class="form-grid">
+
+                    <div>
+                        <label for="issue">
+                            Describe your issue
+                        </label>
+
+                        <input
+                            type="text"
+                            id="issue"
+                            placeholder="e.g. Laptop is not connecting to Wi-Fi"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="priority">
+                            Priority Level
+                        </label>
+
+                        <select id="priority">
+
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit" class="primary">
+                        + Create Support Ticket
+                    </button>
+
+                </form>
+
+                <p id="notice" class="message"></p>
+
+            </section>
+
+            <!-- MY TICKETS -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>My Support Tickets</h2>
+
+                    <p>
+                        View and track the progress of your submitted requests.
+                    </p>
+
+                </div>
+
+                <div id="tickets" class="ticket-list"></div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                HelpDesk Pro <span>•</span> IT Support Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

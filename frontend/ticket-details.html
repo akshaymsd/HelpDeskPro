@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ticket Details | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Discussion section */
+        .ticket-details-page .comments-panel {
+            overflow: hidden;
+        }
+
+        .ticket-details-page .comments-panel #comments {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 20px 0;
+        }
+
+        /* Comment composer */
+        .ticket-details-page .comment-form-area {
+            margin-top: 18px;
+            padding: 20px;
+            background: #f7f9fc;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+        }
+
+        .ticket-details-page #commentForm {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .ticket-details-page #commentForm label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+        }
+
+        .ticket-details-page #commentText {
+            display: block;
+            width: 100%;
+            min-height: 105px;
+            padding: 15px 16px;
+            resize: vertical;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #172033;
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .ticket-details-page #commentText::placeholder {
+            color: #98a2b3;
+        }
+
+        .ticket-details-page #commentText:focus {
+            border-color: #3978e8;
+            box-shadow: 0 0 0 3px rgba(57, 120, 232, 0.10);
+        }
+
+        .ticket-details-page #commentForm button[type="submit"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 145px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: Inter, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .ticket-details-page #commentForm button[type="submit"]:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .ticket-details-page #commentForm button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 600px) {
+            .ticket-details-page .comment-form-area {
+                padding: 14px;
+            }
+
+            .ticket-details-page #commentForm button[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="ticket-details-page">
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">HelpDesk<span>Pro</span></div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav>
+                <a id="backLink" href="index.html">
+                    <span class="nav-icon">←</span>
+                    Back to Dashboard
+                </a>
+
+                <button onclick="logout()">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status"></div>
+                <span>System Workspace</span>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <div class="page-eyebrow">WORKSPACE / TICKETS / DETAILS</div>
+                    <h1>Ticket Details</h1>
+                    <div class="userline">Manage ticket information and support activity</div>
+                </div>
+            </header>
+
+            <section class="panel ticket-detail-panel">
+                <div class="detail-heading">
+                    <div>
+                        <h2>Ticket Information</h2>
+                        <p>Review the issue and current assignment details.</p>
+                    </div>
+                    <span class="detail-icon">▤</span>
+                </div>
+
+                <div id="detail">
+                    <p class="muted">Loading ticket details...</p>
+                </div>
+            </section>
+
+            <section class="panel comments-panel">
+                <div class="detail-heading">
+                    <div>
+                        <h2>Discussion & Comments</h2>
+                        <p>Communicate with employees and technicians.</p>
+                    </div>
+                    <span class="detail-icon">✉</span>
+                </div>
+
+                <div id="comments">
+                    <p class="muted">Loading comments...</p>
+                </div>
+
+                <div class="comment-form-area">
+                    <form id="commentForm">
+                        <label for="commentText">Write a message</label>
+
+                        <textarea
+                            id="commentText"
+                            placeholder="Type your message here..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="primary">
+                            Send Comment →
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="panel activity-panel">
+                <div class="detail-heading">
+                    <div>
+                        <h2>Activity History</h2>
+                        <p>Track all actions performed on this ticket.</p>
+                    </div>
+                    <span class="detail-icon">◷</span>
+                </div>
+
+                <div id="activities">
+                    <p class="muted">Loading activity history...</p>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                HelpDesk Pro <span>•</span> IT Support Management System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="ticket-details.js"></script>
+
+</body>
+</html>

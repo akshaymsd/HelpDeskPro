@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk Pro | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-card">
+
+        <div class="brand">
+            HelpDesk<span>Pro</span>
+        </div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="muted">
+            Sign in to your support workspace
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary full">
+                Sign In
+            </button>
+
+        </form>
+
+        <p id="message" class="message"></p>
+
+        <div class="auth-footer">
+            <p class="muted center">
+                New to HelpDesk Pro?
+                <a href="register.html">Create an account</a>
+            </p>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
