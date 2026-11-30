@@ -14,9 +14,7 @@ const userRoutes = require("./routes/userRoutes");
 const app = express();
 
 // Middleware
-app.use(cors({
-    origin: process.env.FRONTEND_ORIGIN || true
-}));
+app.use(cors());
 
 app.use(express.json());
 
